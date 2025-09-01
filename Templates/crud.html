@@ -1,0 +1,129 @@
+{% extends 'base.html' %} 
+
+{%block title %} crud {% endblock %}
+
+{% block content %}
+
+    <h1 class="text-center mt-5 mb-5 text-primary">Mi CRUD</h1>
+
+    <div class="container">
+        <div class="card shadow">
+            <div class="card-body">
+                <!-- Formulario de registro -->
+                <form action="/user" method="POST">
+                    <div class="row mb-3">
+                        <div class="col"><label>Nombres</label><input type="text" class="form-control" name="nombres">
+                        </div>
+                        <div class="col"><label>Apellidos</label><input type="text" class="form-control"
+                                name="apellidos"></div>
+                        <div class="col"><label>Cédula</label><input type="text" class="form-control" name="cedula">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col"><label>Dirección</label><input type="text" class="form-control"
+                                name="direccion"></div>
+                        <div class="col"><label>Teléfono</label><input type="text" class="form-control" name="telefono">
+                        </div>
+                        <div class="col"><label>Correo</label><input type="email" class="form-control" name="correo">
+                        </div>
+                        <div class="col"><label>Password</label><input type="text" class="form-control" name="password">
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <button class="btn btn-primary" type="submit">Guardar</button>
+                    </div>
+                </form>
+
+                <!-- Tabla de usuarios -->
+                <table class="table table-bordered mt-4">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Nombres</th>
+                            <th>Apellidos</th>
+                            <th>Cédula</th>
+                            <th>Dirección</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Password</th>
+                            <th>Editar</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for d in data %}
+                        <tr>
+                            <td>{{ d.id_usuario }}</td>
+                            <td>{{ d.nombres }}</td>
+                            <td>{{ d.apellidos }}</td>
+                            <td>{{ d.cedula }}</td>
+                            <td>{{ d.direccion }}</td>
+                            <td>{{ d.telefono }}</td>
+                            <td>{{ d.correo }}</td>
+                            <td>
+                                <div style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                                    title="{{ d.PASSWORD }}">
+                                    {{ d.PASSWORD }}
+                                </div>
+                            </td>
+
+                            <td>
+                                <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#modal{{ d.id_usuario }}">Editar</button>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('delete', id_usuario=d.id_usuario) }}"
+                                    class="btn btn-danger btn-sm">Eliminar</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modales de edición -->
+    {% for d in data %}
+    <div class="modal fade" id="modal{{ d.id_usuario }}" tabindex="-1" aria-labelledby="modalLabel{{ d.id_usuario }}"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <form action="{{ url_for('edit', id_usuario=d.id_usuario) }}" method="POST">
+
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalLabel{{ d.id_usuario }}">Editar {{ d.nombres }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row mb-3">
+                            <div class="col"><label>Nombres</label><input type="text" class="form-control"
+                                    name="nombres" value="{{ d.nombres }}"></div>
+                            <div class="col"><label>Apellidos</label><input type="text" class="form-control"
+                                    name="apellidos" value="{{ d.apellidos }}"></div>
+                            <div class="col"><label>Cédula</label><input type="text" class="form-control" name="cedula"
+                                    value="{{ d.cedula }}"></div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col"><label>Dirección</label><input type="text" class="form-control"
+                                    name="direccion" value="{{ d.direccion }}"></div>
+                            <div class="col"><label>Teléfono</label><input type="text" class="form-control"
+                                    name="telefono" value="{{ d.telefono }}"></div>
+                            <div class="col"><label>Correo</label><input type="email" class="form-control" name="correo"
+                                    value="{{ d.correo }}"></div>
+                            <div class="col"><label>Password</label><input type="text" class="form-control"
+                                    name="password" value="{{ d.password }}"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">Guardar cambios</button>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</body>
+
+{% endblock %}
